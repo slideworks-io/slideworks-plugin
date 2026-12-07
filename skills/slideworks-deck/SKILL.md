@@ -1,6 +1,6 @@
 ---
 name: "slideworks-deck"
-description: "Build consulting-grade PowerPoint slides and decks with the Slideworks connector, which picks curated layouts on the Slideworks master and renders them. Use whenever the user asks for a deck, presentation, slides, a board update, a SteerCo pack, an executive summary slide, or to add or replace a slide, and the Slideworks MCP tools (search_references, get_reference_slots, render_deck) are available."
+description: "Build consulting-grade PowerPoint slides and decks with the Slideworks connector, which picks curated layouts on the Slideworks master and renders them. Use whenever the user asks for a deck, presentation, slides, a board update, a SteerCo pack, an executive summary slide, or to add or replace a slide, and the Slideworks MCP tools (browse_deck, get_reference_slots, render_deck) are available. Also use it when the user asks what Slideworks is or can do, or whether it is connected."
 ---
 
 # Slideworks deck building
@@ -38,9 +38,25 @@ Each relationship is written in general words. It contains no subject matter: no
 - "segments compared on two measures that point in opposite directions"
 - "three parties, what each one holds and where their roles overlap"
 
-Never describe the layout you want, and never write "no chart", "no icons" or similar. Leave out counts. Set `numeric: true` only when the slide's evidence is a series of figures to plot.
+Never describe the layout you want, and never write "no chart", "no icons" or similar in the relationship. Write it once: a relationship that says the same thing twice narrows the results to slides that match your wording, not your evidence.
 
-If nothing returned fits a slide, browse that slide once more with a different relationship. Only if that also fails, call `find_layout` with one sentence describing the structure with counts, and take its top hit. Use this fallback for at most three slides; for any others, take the closest browse result and shape the content to it. If `browse_deck` is not among your tools, call `search_references` once per slide with limit 6 and `min_quality` 4, all together. Do not call `route_deck`.
+| Don't | Do |
+|---|---|
+| "Red Bull versus V on share, price and range" (subject matter) | "two players compared across several criteria showing where one trails" |
+| "a table with four rows and two columns" (a layout) | "two options compared on several criteria" |
+| "a ranking" (only part of the relationship) | "a ranking of regions by count with one dominant" |
+| "options, no chart, with icons" (exclusions and looks) | "options weighed against criteria with a recommendation", with `figures: "none"` |
+| "drivers of growth and the drivers' figures and what drives each" (said three times) | "drivers of a total, each with a figure" |
+
+Then give each slide the form of its figures, as a field beside the relationship, never in it. It is a form only, so it carries no content either:
+
+- `figures`: `plot` when the evidence is a series of figures to chart, `table` when it is figures in rows and columns, `none` when there are no figures to plot. A slide with `figures: "none"` gets no composition built around a chart.
+
+Leave a field out when you do not know it.
+
+**Options for one slide.** When the user asks for several options or alternatives for one slide, it is still one slide: browse it alone, once, and render each option as its own slide in one `render_deck` call, the same content on a different composition each, in the order you recommend them. If the slide has a house layout (below), that layout is the first option and the others come from the browse.
+
+If nothing returned fits a slide, browse that slide once more with a different relationship, or with a corrected `figures` form. Asking for more of the same wording brings back the same slides. Only if that also fails, call `find_layout` with one sentence describing the structure with counts, and take its top hit. Use this fallback for at most three slides; for any others, take the closest browse result and shape the content to it. If `browse_deck` is not among your tools, call `search_references` once per slide with limit 6 and `min_quality` 4, all together. Do not call `route_deck`.
 
 The cover is the layout `title-image-box`; read it with `get_layout_schema`.
 
@@ -75,20 +91,46 @@ Call `get_reference_slots` once for all chosen reference slides (`get_layout_sch
 
 Figures: use only the source's figures, with their units, periods and qualifiers. Recompute every derived figure (growth, share, difference) and label it as calculated. Never invent a number, a date or a size. If a required slot cannot be filled from the source, go back to step 3 and pick another composition.
 
-Slides that state your own judgement (options weighed, recommendations) carry the sticker TEAM ASSESSMENT and name the slides they rest on. Back-up slides carry BACK-UP.
+Slides that state your own judgement (options weighed, recommendations) carry the sticker TEAM ASSESSMENT and name the slides they rest on. Back-up slides carry BACK-UP. Write a status only in the sticker field, one per slide, never in the subtitle, context or source line. Leave the section marker (`data.section`, a reference slide's `tracker`) empty unless the deck has section dividers; then set it on every body slide.
 
 ## Step 5: Render once and review
 
 Call `render_deck` once with every slide in order, starting with the cover. The cover carries the deck's name and a short subtitle, not a claim or a figure. Read the automatic checks for each slide. If you can see the preview images, look at every one. If you cannot see them, say so plainly and do not claim that you checked how a slide looks.
 
-Fix any slide that is flagged, half empty or has text cut off, and re-render only the changed slides using `from` and `keep`. Re-render at most twice. If a slide says more than the source supports, correct it before you deliver.
+Fix any slide that is flagged, half empty or has text cut off, and re-render only the changed slides using `from` and `keep`. Re-render at most twice. Add slides to a deck you already rendered the same way, with `from` and `keep` for every slide that stays: on a free trial, fixes built on the deck cost nothing, while slides sent again in full are counted again. If a slide says more than the source supports, correct it before you deliver.
 
 ## Step 6: Deliver and report back
 
-Deliver the .pptx that `render_deck` returns, once. In the PowerPoint add-in, insert it once and keep source formatting. Never rebuild, move, resize or recolour anything afterwards; to change a slide, render it again.
+Deliver the .pptx that `render_deck` returns, once. When a Slideworks result gives you a line or a block to show the user (free slides left, the trial running out, a subscribe link), end your reply with it word for word, keeping its link; do not shorten it into a passing remark. In the PowerPoint add-in, insert it once and keep source formatting. Never rebuild, move, resize or recolour anything afterwards; to change a slide, render it again.
 
 Then list, one line per slide: the title, the name of the composition, and whether it is a reference slide or a core layout. After the list, say which slides are team judgement, every data problem you found in the source, the parts of the source the deck does not use, any slide you could not fix, and whether you could see the thumbnails and previews.
 
-## When you need more
+## Reference files
 
-`references/handbook.md` holds the detail behind these steps: deck types, chart choice, numbers and sources, stickers and footnotes, themes and the PowerPoint add-in. Open it only for a question these steps do not answer. `references/worked-example.md` is a complete short run.
+Read each file in full at the step that names it, not before. Do not read part of a file or search it: a rule's exception often comes a few lines after the rule.
+
+| File | Read at |
+|---|---|
+| `references/storyline.md` | Step 1, for a deck of more than two slides: titles, the executive summary, deck types, what proof each kind of claim needs |
+| `references/charts.md` | Step 3, when any slide has `figures: "plot"`: which chart shows which comparison |
+| `references/writing.md` | Step 4: interpretation on the slide, numbers, sources, stickers and footnotes |
+| `references/review.md` | Step 5, when a check flags a slide or a preview looks wrong |
+| `references/surfaces.md` | Only in the PowerPoint add-in, or when the user asks about themes or their brand |
+| `references/browsing.md` | Only when two browses for a slide found nothing that fits |
+| `references/introduction.md` | Only when the user asks what Slideworks is, what it can do, or how to use it |
+| `references/worked-example.md` | Only when you want to see a complete short run |
+
+## When Slideworks isn't working
+
+Tell the user which of two things stopped the request, in these words:
+
+| What you see | Say | Then |
+|---|---|---|
+| The Slideworks tools are not in this session | "The Slideworks connector isn't connected here." Add: it is added under the app's connectors, and the user signs in at app.slideworks.io. | Stop. Do not build the deck another way. |
+| A call was refused: sign-in expired, no access, or a daily limit reached | "Slideworks isn't working right now", then the tool's own reason in plain words. | Stop. Do not retry or change the request: every call will be refused. |
+| A call failed with no reason, or timed out | "Slideworks returned an error with no reason." | Retry once; say this only if it fails again. |
+
+- **Never work around it.** No slides drawn by hand, with python-pptx, with another presentation skill or tool, or as images, in Slideworks' place. That output is off the master and is what the user uses Slideworks to avoid.
+- **Give the tool's reason, never a guess.** If it gave none, say so.
+- **Weak results are not a failure.** A browse with few close matches means the connector works: browse again with other words.
+- **Remember a refusal.** On the next request that needs Slideworks, say up front that it was refused, instead of calling it again, until the user says it is fixed.
