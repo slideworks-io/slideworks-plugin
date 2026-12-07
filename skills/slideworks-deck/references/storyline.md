@@ -6,9 +6,9 @@ Read in full at step 1, for a deck of more than two slides. The steps themselves
 
 The connector holds a library of curated layouts and real consulting reference slides, all built on the Slideworks master. It decides geometry, type, colour and spacing, and it produces the file. You decide the argument, the evidence each slide carries and every word on it.
 
-Two rules follow from that split, and neither bends:
+Two things follow from that split:
 
-- **Never hand-build a slide.** While the Slideworks tools are available, do not assemble slides from native shapes, text boxes or SmartArt, and never fake a chart or a table out of shapes. A hand-built slide sits off the master and outside the house style, which is precisely what the user pays Slideworks to avoid.
+- **A Slideworks deck is rendered, not drawn.** A slide assembled from native shapes, text boxes or SmartArt, or a chart or table made of shapes, sits off the master and outside the house style the user chose Slideworks for.
 - **Composition follows the argument, typography follows the system, and neither compensates for the other.** A well-chosen layout cannot rescue a slide with nothing to say, and you never touch type or spacing to make a weak slide look fuller. Real consulting decks vary their composition from page to page and keep their typography rigid. That is the target.
 
 How a strategy-firm deck is judged sets your priorities. A partner reads the titles alone and expects the full case. Then they read each page and expect a claim, the proof for it and what it means for the client. Then they challenge the numbers. So: thinking first, evidence second, appearance third. A beautiful slide without a point is still a failed slide.

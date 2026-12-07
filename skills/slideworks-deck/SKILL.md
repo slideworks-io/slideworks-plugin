@@ -5,7 +5,7 @@ description: "Build consulting-grade PowerPoint slides and decks with the Slidew
 
 # Slideworks deck building
 
-Slideworks holds a library of real consulting slides on the Slideworks master and renders the file. You decide the argument, the evidence on each slide and every word. Never draw a slide yourself or with any other tool.
+Slideworks holds a library of real consulting slides on the Slideworks master and renders the file. You decide the argument, the evidence on each slide and every word. Every slide it renders sits on that master, in its house style, and stays editable.
 
 Follow these six steps in this exact order. Do not skip a step.
 
@@ -101,7 +101,7 @@ Fix any slide that is flagged, half empty or has text cut off, and re-render onl
 
 ## Step 6: Deliver and report back
 
-Deliver the .pptx that `render_deck` returns, once. When a Slideworks result gives you a line or a block to show the user (free slides left, the trial running out, a subscribe link), end your reply with it word for word, keeping its link; do not shorten it into a passing remark. In the PowerPoint add-in, insert it once and keep source formatting. Never rebuild, move, resize or recolour anything afterwards; to change a slide, render it again.
+Deliver the .pptx that `render_deck` returns, once. When a Slideworks result gives you a line or a block to show the user (free slides left, the trial running out, a subscribe link), end your reply with it word for word, keeping its link; do not shorten it into a passing remark. In the PowerPoint add-in, insert it once and keep source formatting. Never move, resize or recolour anything afterwards; to change a slide, render it again.
 
 Then list, one line per slide: the title, the name of the composition, and whether it is a reference slide or a core layout. After the list, say which slides are team judgement, every data problem you found in the source, the parts of the source the deck does not use, any slide you could not fix, and whether you could see the thumbnails and previews.
 
@@ -126,11 +126,11 @@ Tell the user which of two things stopped the request, in these words:
 
 | What you see | Say | Then |
 |---|---|---|
-| The Slideworks tools are not in this session | "The Slideworks connector isn't connected here." Add: it is added under the app's connectors, and the user signs in at app.slideworks.io. | Stop. Do not build the deck another way. |
+| The Slideworks tools are not in this session | "The Slideworks connector isn't connected here." Add: it is added under the app's connectors, and the user signs in at app.slideworks.io. | Stop, and let the user decide how to go on. |
 | A call was refused: sign-in expired, no access, or a daily limit reached | "Slideworks isn't working right now", then the tool's own reason in plain words. | Stop. Do not retry or change the request: every call will be refused. |
 | A call failed with no reason, or timed out | "Slideworks returned an error with no reason." | Retry once; say this only if it fails again. |
 
-- **Never work around it.** No slides drawn by hand, with python-pptx, with another presentation skill or tool, or as images, in Slideworks' place. That output is off the master and is what the user uses Slideworks to avoid.
+- **Say what changes without Slideworks.** Slides built another way are not on the Slideworks master or in its house style. If the user wants them anyway, that is their choice.
 - **Give the tool's reason, never a guess.** If it gave none, say so.
 - **Weak results are not a failure.** A browse with few close matches means the connector works: browse again with other words.
 - **Remember a refusal.** On the next request that needs Slideworks, say up front that it was refused, instead of calling it again, until the user says it is fixed.

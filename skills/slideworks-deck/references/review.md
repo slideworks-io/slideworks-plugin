@@ -38,7 +38,7 @@ A slide that fails pass 1 gets a new title, a so-what, less padding, split scope
 
 ## 6. Insert once, then stop
 
-Insert the returned file once, keeping source formatting. Insert it from the .pptx attached to the `render_deck` result (an embedded resource, `slideworks://slides/<id>.pptx`); do not download the link from code. If you cannot read the attachment, give the user the download link and ask them to insert it with Reuse Slides (Keep source formatting); never rebuild the slides by hand.
+Insert the returned file once, keeping source formatting. Insert it from the .pptx attached to the `render_deck` result (an embedded resource, `slideworks://slides/<id>.pptx`); do not download the link from code. If you cannot read the attachment, give the user the download link and ask them to insert it with Reuse Slides (Keep source formatting).
 
 After that:
 
